@@ -1,0 +1,62 @@
+<h1>{{ person?.id ? "Editar" : "Adicionar" }} uma Pessoa</h1>
+<form [formGroup]="formulario" (ngSubmit)="onSubmit()">
+
+  @if (person?.id) {
+    <mat-form-field disabled="true">
+      <mat-label>ID:</mat-label>
+      <input formControlName="id" matInput placeholder="id" />
+    </mat-form-field>
+  }
+
+  <mat-form-field>
+    <mat-label>Nome:</mat-label>
+    <input
+      formControlName="nome"
+      matInput
+      placeholder="Digite o nome do participante"
+    />
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Sobrenome:</mat-label>
+    <input
+      formControlName="sobrenome"
+      matInput
+      placeholder="Digite o sobrenome do participante"
+    />
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>email:</mat-label>
+    <input
+      formControlName="email"
+      matInput
+      placeholder="Digite o email do participante"
+    />
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>email:</mat-label>
+    <input
+      formControlName="email"
+      matInput
+      placeholder="Digite o email do participante"
+    />
+  </mat-form-field>
+  <br />
+  @if (!person?.id) {
+    <button type="submit" mat-raised-button color="primary">
+      <i class="fa fa-save"></i> Salvar Cadastro
+    </button>
+  } @if (person?.id) {
+  <button type="submit" mat-raised-button color="primary">
+    <i class="fa fa-sync-alt"></i> Atualizar
+  </button>
+}
+
+  <button
+    mat-button
+    color="primary"
+    class="margin-button"
+    (click)="voltarListagem()"
+  >
+    <mat-icon>arrow_back</mat-icon>Voltar
+  </button>
+</form>
